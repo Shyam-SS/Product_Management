@@ -8,8 +8,9 @@ const validate = require('../middleware/Validator')
 const upload = require('../config/multer')
 
 // ─── Dashboard ────────────────────────────────────────────────────
-router.get('/trash', AdminController.showTrash)
 router.get('/', AdminController.dashboard)
+router.get('/trash', AdminController.showTrash)
+
 
 // ─── Category Routes ──────────────────────────────────────────────
 router.get('/categories', CategoryController.getAllCategories)
