@@ -1,0 +1,28 @@
+<% activePage = 'dashboard' %>
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1>Dashboard</h1>
+</div>
+
+<div class="stats-row">
+  <div class="stat-box">
+    <div class="number"><%= totalProducts %></div>
+    <div class="label">Total Products</div>
+  </div>
+  <div class="stat-box">
+    <div class="number"><%= totalCategories %></div>
+    <div class="label">Total Categories</div>
+  </div>
+</div>
+
+<p style="font-size:14px; color:#555; margin-bottom:14px;">Quick Actions</p>
+<div class="quick-links">
+  <a href="/admin/products" class="quick-link-btn">Manage Products</a>
+  <a href="/admin/categories" class="quick-link-btn">Manage Categories</a>
+  <a href="/admin/products/create" class="quick-link-btn">+ Add Product</a>
+  <a href="/admin/categories/create" class="quick-link-btn">+ Add Category</a>
+  <a href="/admin/trash" class="quick-link-btn">🗑️ View Trash</a>
+</div>
+
+<%- include('../partials/footer') %>

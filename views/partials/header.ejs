@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title %> | Admin</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-brand">🛍️ ShopAdmin</div>
+
+    <div class="section-label">Menu</div>
+    <a href="/admin" class="<%= typeof activePage !== 'undefined' && activePage === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+    <a href="/admin/categories" class="<%= typeof activePage !== 'undefined' && activePage === 'categories' ? 'active' : '' %>">Categories</a>
+    <a href="/admin/products" class="<%= typeof activePage !== 'undefined' && activePage === 'products' ? 'active' : '' %>">Products</a>
+
+    <div class="section-label">Store</div>
+    <a href="/" target="_blank">View Store</a>
+  </div>
+
+  <!-- Content -->
+  <div class="main-content">
+
+    <% if (locals.success && locals.success.length > 0) { %>
+      <div class="alert alert-success"><%= locals.success[0] %></div>
+    <% } %>
+    <% if (locals.error && locals.error.length > 0) { %>
+      <div class="alert alert-error"><%= locals.error[0] %></div>
+    <% } %>

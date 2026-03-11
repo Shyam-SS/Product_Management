@@ -1,0 +1,50 @@
+<% activePage = 'categories' %>
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <h1><%= category ? 'Edit Category' : 'Add Category' %></h1>
+  <a href="/admin/categories" class="btn btn-secondary">Back</a>
+</div>
+
+<div class="form-card">
+  <h2><%= category ? 'Edit Category' : 'New Category' %></h2>
+
+  <% if (errors && errors.length > 0) { %>
+    <div class="error-list">
+      <% errors.forEach(err => { %>
+        <p>• <%= err %></p>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <form action="/admin/categories/<%= category ? 'edit/' + category._id : 'create' %>" method="POST">
+
+    <div class="form-group">
+      <label>Category Name *</label>
+      <input
+        type="text"
+        name="name"
+        placeholder="e.g. Electronics"
+        value="<%= category ? category.name : '' %>"
+      />
+      <p class="form-hint">Slug will be auto-generated from the name.</p>
+    </div>
+
+    <% if (category) { %>
+    <div class="form-group">
+      <label>Slug (auto-generated)</label>
+      <input type="text" value="<%= category.slug %>" disabled />
+    </div>
+    <% } %>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        <%= category ? 'Update Category' : 'Add Category' %>
+      </button>
+      <a href="/admin/categories" class="btn btn-secondary">Cancel</a>
+    </div>
+
+  </form>
+</div>
+
+<%- include('../../partials/footer') %>

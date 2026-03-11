@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body class="customer-body">
+
+<!-- Navbar -->
+<div class="navbar">
+  <a href="/" class="brand">ShopPortal</a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/admin" target="_blank">Admin</a>
+  </div>
+</div>
+
+<!-- Detail -->
+<div class="detail-section">
+  <a href="/" class="detail-back">← Back to Products</a>
+
+  <div class="detail-card">
+    <% if (product.image) { %>
+      <img src="/uploads/<%= product.image %>" alt="<%= product.name %>" />
+    <% } else { %>
+      <div class="detail-no-img">📦</div>
+    <% } %>
+
+    <div class="detail-info">
+      <div class="detail-category">
+        <%= product.category ? product.category.name : 'Uncategorized' %>
+      </div>
+      <div class="detail-name"><%= product.name %></div>
+      <p class="detail-desc"><%= product.description %></p>
+    </div>
+  </div>
+</div>
+
+<div class="customer-footer">
+  &copy; <%= new Date().getFullYear() %> ShopPortal. All rights reserved.
+</div>
+
+</body>
+</html>

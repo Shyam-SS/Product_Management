@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body class="customer-body">
+
+<!-- Navbar -->
+<div class="navbar">
+  <a href="/" class="brand">🛍️ ShopPortal</a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/admin" target="_blank">Admin</a>
+  </div>
+</div>
+
+<!-- Search Bar -->
+<div class="search-bar">
+  <form action="/" method="GET">
+    <input type="text" name="keyword" placeholder="Search products..." value="<%= keyword %>" />
+    <select name="categoryId">
+      <option value="">All Categories</option>
+      <% categories.forEach(cat => { %>
+        <option value="<%= cat._id %>" <%= selectedCategory === cat._id.toString() ? 'selected' : '' %>>
+          <%= cat.name %>
+        </option>
+      <% }) %>
+    </select>
+    <button type="submit" class="btn btn-primary">Search</button>
+    <% if (keyword || selectedCategory) { %>
+      <a href="/" class="btn btn-secondary">Clear</a>
+    <% } %>
+  </form>
+</div>
+
+<!-- Products -->
+<div class="products-section">
+  <h2>
+    <% if (keyword || selectedCategory) { %>Results<% } else { %>All Products<% } %>
+  </h2>
+  <p class="result-info"><%= products.length %> product(s) found</p>
+
+  <% if (products.length === 0) { %>
+    <div class="empty" style="background:#fff; border:1px solid #ddd; border-radius:6px;">
+      No products found. Try a different search.
+    </div>
+  <% } else { %>
+    <div class="products-grid">
+      <% products.forEach(product => { %>
+        <div class="product-card">
+          <% if (product.image) { %>
+            <img src="/uploads/<%= product.image %>" alt="<%= product.name %>" />
+          <% } else { %>
+            <div class="no-img-card">📦</div>
+          <% } %>
+          <div class="product-card-body">
+            <div class="product-card-category">
+              <%= product.category ? product.category.name : 'Uncategorized' %>
+            </div>
+            <div class="product-card-name"><%= product.name %></div>
+            <div class="product-card-desc"><%= product.description %></div>
+            <a href="/product/<%= product.slug %>">View Details →</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<div class="customer-footer">
+  &copy; <%= new Date().getFullYear() %> ShopPortal. All rights reserved.
+</div>
+
+</body>
+</html>

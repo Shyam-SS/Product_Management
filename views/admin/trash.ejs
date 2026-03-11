@@ -1,0 +1,105 @@
+<% activePage = 'dashboard' %>
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1>Trash</h1>
+  <a href="/admin" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+
+<!-- Deleted Categories -->
+<h3 style="font-size:15px; color:#555; margin-bottom:12px;">Deleted Categories</h3>
+<div class="table-card" style="margin-bottom:32px;">
+  <div class="table-card-header">
+    <h2>Categories</h2>
+  </div>
+
+  <% if (deletedCategories.length === 0) { %>
+    <div class="empty">No deleted categories.</div>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Slug</th>
+          <th>Deleted At</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% deletedCategories.forEach((category, index) => { %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><strong><%= category.name %></strong></td>
+          <td><span class="badge"><%= category.slug %></span></td>
+          <td style="color:#888; font-size:13px;">
+            <%= new Date(category.updatedAt).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' }) %>
+          </td>
+          <td>
+            <form action="/admin/categories/restore/<%= category._id %>" method="POST">
+              <button type="submit" class="btn btn-success btn-sm">Restore</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<!-- Deleted Products -->
+<h3 style="font-size:15px; color:#555; margin-bottom:12px;">Deleted Products</h3>
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>Products</h2>
+  </div>
+
+  <% if (deletedProducts.length === 0) { %>
+    <div class="empty">No deleted products.</div>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Deleted At</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% deletedProducts.forEach((product, index) => { %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td>
+            <% if (product.image) { %>
+              <img src="/uploads/<%= product.image %>" class="product-img" alt="<%= product.name %>" />
+            <% } else { %>
+              <div class="no-img">-</div>
+            <% } %>
+          </td>
+          <td><strong><%= product.name %></strong></td>
+          <td>
+            <% if (product.category) { %>
+              <span class="badge"><%= product.category.name %></span>
+            <% } else { %>
+              <span style="color:#aaa;">—</span>
+            <% } %>
+          </td>
+          <td style="color:#888; font-size:13px;">
+            <%= new Date(product.updatedAt).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' }) %>
+          </td>
+          <td>
+            <form action="/admin/products/restore/<%= product._id %>" method="POST">
+              <button type="submit" class="btn btn-success btn-sm">Restore</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>
